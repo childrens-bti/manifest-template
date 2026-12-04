@@ -1,4 +1,6 @@
-# Single Cell CITE-SEQ BCR/TCR Manifest Readme
+# Single Cell (Non-Spatial) scRNA-Seq / snRNA-Seq / CITE-Seq / BCR / TCR Manifest Readme
+
+Use this template for non-spatial 10x single-cell data other than Flex: 3′ or 5′ gene expression, CITE-seq, and V(D)J. List every library from one GEM well (10x channel) with the same `library_pool_id`. Each library type is its own experimental strategy and gets its own Bioassay ID: GEX and ADT from a CITE-seq run are both `CITE-Seq`; a GEX library without ADT (for example 5′ GEX run with V(D)J) is `scRNA-Seq` or `snRNA-Seq`; TCR and BCR libraries are `scTCR-Seq` and `scBCR-Seq`. Spatial data uses the spatial template.
 
 | Column Name | Required | Explanation | Allowed Values | Data Type | Example Entry | BTI Derived |
 | ---- | ---- | ---- | ---- | ---- | ---- |  ---- |
@@ -12,7 +14,7 @@
 | organism | True | Binomial name of organism with full genus name | "Homo sapiens", "Mus musculus" | string | Homo sapiens | |
 | host_organism | False | Host organism binomial name when the sequenced sample is a xenograft. Required when compisition is "Patient Derived Xenograft" or "Xenograft" | "Mus musculus" | string | Mus musculus | True |
 | reported_gender | False | Reported gender of the participant. Required when organism is "Homo sapiens" | "Female", "Male", "Not Reported" | string | Female | |
-| cell_entity | True | The type of single cell entity. | | string | Whole Cell | |
+| cell_entity | True | The type of single cell entity (e.g. whole cell, nucleus). | | string | Whole Cell | |
 | sample_type | True | Text term that represents a description of the kind of tissue collected with respect to disease status | "Tumor", "Normal", "Virus-infected", "Unknown", "Not Reported" | string | Normal | |
 | tumor_descriptor | True | Descriptor of tumor status or clinical tumor context for the sample; must be NA for normal samples | "Deceased", "Initial CNS Tumor", "Metastatic", "Post-treatment", "Primary Tumor", "Progressive", "Progressive Disease Post-Mortem", "Recurrence", "Relapse", "Residual", "Second Malignancy", "Unknown", "NA" | string | NA | |
 | composition | True | Tissue type the collected sample comes from | "Bone Marrow", "Buffy Coat", "Derived Cell Line", "Not Available", "Not Reported", "Patient Derived Xenograft", "Xenograft", "Patient Derived Organoid", "Peripheral Blood Mononuclear Cells", "Peripheral Whole Blood", "Saliva", "Solid Tissue", "Umbilical Cord Blood", "Patient-Derived T Cells", "Modified T Cells", "Patient-Derived Primary Cells", "iPSC-Derived Organoid", "Cerebrospinal Fluid", "Embryonic Stem Cell Derived Cell Line" |  string | Bone Marrow | |
@@ -38,19 +40,20 @@
 | sequencing_center | False | Name of the center generating sequencing data | | string | Harvard Med School | |
 | instrument_platform | True (FASTQ files) | Name of the platform used to obtain data | "Complete Genomics", "Illumina", "Ion Torrent", "LS454", "SOLiD", "ONT", "DNBSEQ", "Other" | string | Illumina | |
 | instrument_model | False | Specific model of sequencing instrument used. | string | Model name of the instrument used for sequencing | NovaSeq 6000 | |
-| experimental_strategy | True | The sequencing strategy used to generate the data file. | "CITE-Seq", "scTCR-Seq", "scBCR-Seq" | string | CITE-Seq | |
-| end_bias | True (FASTQ files) | "3'-end", "5'-end", "Full-length" | The end of the cDNA molecule that is preferentially sequenced. | string | Full-length | |
-| library_type | True (FASTQ files) | Specify the library modality (GEX vs ADT) in CITE-seq, or BCR/TCR for TCR/BCR-seq | "GEX", "ADT", "scTCR-Seq", "scBCR-Seq" | string | GEX | |
+| experimental_strategy | True | The sequencing strategy used to generate the data file. GEX without ADT is scRNA-Seq (cells) or snRNA-Seq (nuclei); GEX and ADT from a CITE-seq run are both CITE-Seq; TCR and BCR libraries are scTCR-Seq and scBCR-Seq. | "scRNA-Seq", "snRNA-Seq", "CITE-Seq", "scTCR-Seq", "scBCR-Seq" | string | CITE-Seq | |
+| end_bias | True (FASTQ files) | The end of the cDNA molecule that is preferentially sequenced. | "3'-end", "5'-end", "Full-length" | string | 5'-end | |
+| library_type | True (FASTQ files) | Library modality: GEX for scRNA-Seq/snRNA-Seq; GEX or ADT for CITE-Seq; scTCR or VDJ-T for scTCR-Seq; scBCR or VDJ-B for scBCR-Seq. | "GEX", "ADT", "scTCR", "VDJ-T", "scBCR", "VDJ-B" | string | GEX | |
 | library_selection | True (FASTQ files) | Library selection method. | "Affinity Enrichment", "Hybrid Selection", "miRNA Size Fractionation", "PCR", "Poly-T Enrichment", "Random","rRNA Depletion", "Other" | string | Poly-T Enrichment | |
 | library_strand | True (FASTQ files) | Library strandedness. | "Stranded", "Unstranded", "First Stranded", "Second Stranded", "Not Applicable" | string | Stranded | |
 | library_construction | True | The library construction method including version. | | string | 10X V3 | |
-| feature_type | True (FASTQ files) | 10x Feature Barcode Technology for cellranger-multi (ADT is a type of ab(antibody profiling) | "gex", "vdj", "ab" | string | ab | |
-| chain_type | True | Immune receptor chain the library captures.TCRa/TCRb for TCR, IGH/IGK/IGL for BCR. | "TCRa", "TCRb", "IGH", "IGK", "IGL" | string | IGL | |
+| feature_type | True (FASTQ files) | Library type for cellranger multi: gex for scRNA-Seq/snRNA-Seq; gex or ab (antibody capture, ADT) for CITE-Seq; vdj for scTCR-Seq/scBCR-Seq. | "gex", "vdj", "ab" | string | ab | |
+| chain_type | True (scTCR-Seq, scBCR-Seq) | Immune receptor chain the library captures. TCRa/TCRb for TCR, IGH/IGK/IGL for BCR. | "TCRa", "TCRb", "IGH", "IGK", "IGL" | string | IGL | |
+| library_pool_id | True | Identifier for the GEM well (10x channel) the library came from. All libraries from one GEM well (GEX, ADT, TCR, BCR) share the value; a sample loaded into two GEM wells has two values. | | string | GEM_WELL_01 | |
 | total_reads | False | Total number of reads that align to the reference. | | integer | 525600 | |
 | UMI_barcode_read | True (FASTQ files) | The type of read that contains the UMI barcode. | "index1", "index2", "read1", "read2", "Not Applicable" | string | index1 | |
 | UMI_barcode_offset | True (FASTQ files) | The offset in sequence of the UMI barcode. | | integer | 16 | |
 | UMI_barcode_size | True (FASTQ files) | The length of the UMI barcode sequence. | | integer | 10 | |
-| cell_barcode_read | | True | The type of read that contains the cell barcode. | "index1", "index2", "read1", "read2", "Not Applicable" | string | read2 | |
+| cell_barcode_read | True (FASTQ files) | The type of read that contains the cell barcode. | "index1", "index2", "read1", "read2", "Not Applicable" | string | read2 | |
 | cell_barcode_offset | True (FASTQ files) | The offset in sequence of the cell barcode. | | integer | 16 | |
 | cell_barcode_size | True (FASTQ files) | The length of the cell barcode sequence. | | integer | 10 | |
 | cDNA_read | True (FASTQ files) | The type of read that contains the cDNA read. | "index1", "index2", "read1", "read2", "Not Applicable" | string | read1 | |

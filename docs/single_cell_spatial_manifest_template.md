@@ -38,7 +38,7 @@
 | sequencing_center | False | Name of the center generating sequencing data | | string | Harvard Med School | |
 | instrument_platform | True (FASTQ files) | Name of the platform used to obtain data | "Complete Genomics", "Illumina", "Ion Torrent", "LS454", "SOLiD", "ONT", "DNBSEQ", "Other" | string | Illumina | |
 | instrument_model | False | Specific model of sequencing instrument used. | string | Model name of the instrument used for sequencing | NovaSeq 6000 | |
-| experimental_strategy | True | The sequencing strategy used to generate the data file. | "scRNA-Seq", "snRNA-Seq", "Spatial Transcriptomics" | string | scRNA-Seq | |
+| experimental_strategy | True | The sequencing strategy used to generate the data file. Non-spatial scRNA-Seq/snRNA-Seq uses the single-cell (non-spatial) template. | "Spatial Transcriptomics" | string | Spatial Transcriptomics | |
 | end_bias | True (FASTQ files) | The end of the cDNA molecule that is preferentially sequenced | "3'-end", "5'-end", "Full-length" | string | Full-length | |
 | assay_type | True | Chemistry used to generate Visium expression signal (poly(A) capture vs targeted probe capture) | | string | Probe_Based_GEX | |
 | library_type | True (FASTQ files) | Specify the library modality. | "GEX" | string | GEX | |
