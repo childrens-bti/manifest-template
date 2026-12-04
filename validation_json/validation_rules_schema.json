@@ -1163,9 +1163,17 @@
                     }
                 },
                 {
-                    "allowed": ["gex", "ab"],
+                    "allowed": ["gex"],
                     "dependencies": {
-                        "experimental_strategy": ["CITE-Seq", "10x Flex GEX"]
+                        "experimental_strategy": ["CITE-Seq", "10x Flex GEX"],
+                        "library_type": "GEX"
+                    }
+                },
+                {
+                    "allowed": ["ab"],
+                    "dependencies": {
+                        "experimental_strategy": ["CITE-Seq", "10x Flex GEX"],
+                        "library_type": "ADT"
                     }
                 },
                 {

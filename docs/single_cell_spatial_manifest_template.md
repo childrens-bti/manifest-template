@@ -33,11 +33,11 @@
 | file_name | True | Name of the file | | string | NCI-11Plex-13-F12A-z11358.fastq | |
 | file_format | True | Format of the file | "FASTQ", "BAM", "BAI", "CRAM", "CRAI", "GVCF", "VCF", "TBI", "MAF", "PDF", "HTML", "DCM", "IDAT", "SVS", "GPR", "CNS", "TXT", "PNG", "CSV", "PED", "SEG", "TAR", "TSV", "mzML", "TIF", "TIFF", "BTF", "BIGTIFF", "raw", "ZIP" | string | FASTQ | |
 | file_size | True | Reported file size in bytes | | integer | 529600 | |
-| file_hash_type | True | Hash algorithm used to generate file hash | "MD5", "SHA1", "SHA256", "SHA512", "ETag" | string | MD5 |
+| file_hash_type | True | Hash algorithm used to generate file hash | "MD5", "SHA1", "SHA256", "SHA512", "ETag" | string | MD5 | |
 | file_hash_value | True | Full has value of the file | | string | 938c2cc0dcc05f2b68c4287040cfcf71 | |
 | sequencing_center | False | Name of the center generating sequencing data | | string | Harvard Med School | |
 | instrument_platform | True (FASTQ files) | Name of the platform used to obtain data | "Complete Genomics", "Illumina", "Ion Torrent", "LS454", "SOLiD", "ONT", "DNBSEQ", "Other" | string | Illumina | |
-| instrument_model | False | Specific model of sequencing instrument used. | string | Model name of the instrument used for sequencing | NovaSeq 6000 | |
+| instrument_model | False | Specific model of sequencing instrument used. | | string | NovaSeq 6000 | |
 | experimental_strategy | True | The sequencing strategy used to generate the data file. Non-spatial scRNA-Seq/snRNA-Seq uses the single-cell (non-spatial) template. | "Spatial Transcriptomics" | string | Spatial Transcriptomics | |
 | end_bias | True (FASTQ files) | The end of the cDNA molecule that is preferentially sequenced | "3'-end", "5'-end", "Full-length" | string | Full-length | |
 | assay_type | True | Chemistry used to generate Visium expression signal (poly(A) capture vs targeted probe capture) | | string | Probe_Based_GEX | |

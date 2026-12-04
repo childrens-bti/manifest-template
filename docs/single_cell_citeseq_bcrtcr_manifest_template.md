@@ -1,6 +1,6 @@
 # Single Cell (Non-Spatial) scRNA-Seq / snRNA-Seq / CITE-Seq / BCR / TCR Manifest Readme
 
-Use this template for non-spatial 10x single-cell data other than Flex: 3′ or 5′ gene expression, CITE-seq, and V(D)J. List every library from one GEM well (10x channel) with the same `library_pool_id`. Each library type is its own experimental strategy and gets its own Bioassay ID: GEX and ADT from a CITE-seq run are both `CITE-Seq`; a GEX library without ADT (for example 5′ GEX run with V(D)J) is `scRNA-Seq` or `snRNA-Seq`; TCR and BCR libraries are `scTCR-Seq` and `scBCR-Seq`. Spatial data uses the spatial template.
+Use this template for non-spatial 10x single-cell data other than Flex: 3′ or 5′ gene expression, CITE-seq, and V(D)J. List every library from one GEM well (10x channel) with the same `library_pool_id`. Each experimental strategy in a GEM well gets one Bioassay ID: GEX and ADT from a CITE-seq run are both `CITE-Seq` and share one; a GEX library without ADT (for example 5′ GEX run with V(D)J) is `scRNA-Seq` or `snRNA-Seq`; TCR and BCR libraries are `scTCR-Seq` and `scBCR-Seq`. Spatial data uses the spatial template.
 
 | Column Name | Required | Explanation | Allowed Values | Data Type | Example Entry | BTI Derived |
 | ---- | ---- | ---- | ---- | ---- | ---- |  ---- |
@@ -14,7 +14,7 @@ Use this template for non-spatial 10x single-cell data other than Flex: 3′ or 
 | organism | True | Binomial name of organism with full genus name | "Homo sapiens", "Mus musculus" | string | Homo sapiens | |
 | host_organism | False | Host organism binomial name when the sequenced sample is a xenograft. Required when compisition is "Patient Derived Xenograft" or "Xenograft" | "Mus musculus" | string | Mus musculus | True |
 | reported_gender | False | Reported gender of the participant. Required when organism is "Homo sapiens" | "Female", "Male", "Not Reported" | string | Female | |
-| cell_entity | False | Whether the captured entities are whole cells or nuclei. | "Whole Cell", "Nucleus" | string | Whole Cell | |
+| cell_entity | False | Whether the captured entities are whole cells or nuclei. Use one of the allowed values; they are validated only in the Flex template. | "Whole Cell", "Nucleus" | string | Whole Cell | |
 | sample_type | True | Text term that represents a description of the kind of tissue collected with respect to disease status | "Tumor", "Normal", "Virus-infected", "Unknown", "Not Reported" | string | Normal | |
 | tumor_descriptor | True | Descriptor of tumor status or clinical tumor context for the sample; must be NA for normal samples | "Deceased", "Initial CNS Tumor", "Metastatic", "Post-treatment", "Primary Tumor", "Progressive", "Progressive Disease Post-Mortem", "Recurrence", "Relapse", "Residual", "Second Malignancy", "Unknown", "NA" | string | NA | |
 | composition | True | Tissue type the collected sample comes from | "Bone Marrow", "Buffy Coat", "Derived Cell Line", "Not Available", "Not Reported", "Patient Derived Xenograft", "Xenograft", "Patient Derived Organoid", "Peripheral Blood Mononuclear Cells", "Peripheral Whole Blood", "Saliva", "Solid Tissue", "Umbilical Cord Blood", "Patient-Derived T Cells", "Modified T Cells", "Patient-Derived Primary Cells", "iPSC-Derived Organoid", "Cerebrospinal Fluid", "Embryonic Stem Cell Derived Cell Line" |  string | Bone Marrow | |
@@ -35,11 +35,11 @@ Use this template for non-spatial 10x single-cell data other than Flex: 3′ or 
 | file_name | True | Name of the file | | string | NCI-11Plex-13-F12A-z11358.fastq | |
 | file_format | True | Format of the file | "FASTQ", "BAM", "BAI", "CRAM", "CRAI", "GVCF", "VCF", "TBI", "MAF", "PDF", "HTML", "DCM", "IDAT", "SVS", "GPR", "CNS", "TXT", "PNG", "CSV", "PED", "SEG", "TAR", "TSV", "mzML", "raw", "ZIP" | string | FASTQ | |
 | file_size | True | Reported file size in bytes | | integer | 529600 | |
-| file_hash_type | True | Hash algorithm used to generate file hash | "MD5", "SHA1", "SHA256", "SHA512", "ETag" | string | MD5 |
+| file_hash_type | True | Hash algorithm used to generate file hash | "MD5", "SHA1", "SHA256", "SHA512", "ETag" | string | MD5 | |
 | file_hash_value | True | Full has value of the file | | string | 938c2cc0dcc05f2b68c4287040cfcf71 | |
 | sequencing_center | False | Name of the center generating sequencing data | | string | Harvard Med School | |
 | instrument_platform | True (FASTQ files) | Name of the platform used to obtain data | "Complete Genomics", "Illumina", "Ion Torrent", "LS454", "SOLiD", "ONT", "DNBSEQ", "Other" | string | Illumina | |
-| instrument_model | False | Specific model of sequencing instrument used. | string | Model name of the instrument used for sequencing | NovaSeq 6000 | |
+| instrument_model | False | Specific model of sequencing instrument used. | | string | NovaSeq 6000 | |
 | experimental_strategy | True | The sequencing strategy used to generate the data file. GEX without ADT is scRNA-Seq (cells) or snRNA-Seq (nuclei); GEX and ADT from a CITE-seq run are both CITE-Seq; TCR and BCR libraries are scTCR-Seq and scBCR-Seq. | "scRNA-Seq", "snRNA-Seq", "CITE-Seq", "scTCR-Seq", "scBCR-Seq" | string | CITE-Seq | |
 | end_bias | True (FASTQ files) | The end of the cDNA molecule that is preferentially sequenced. | "3'-end", "5'-end", "Full-length" | string | 5'-end | |
 | library_type | True (FASTQ files) | Library modality: GEX for scRNA-Seq/snRNA-Seq; GEX or ADT for CITE-Seq; scTCR or VDJ-T for scTCR-Seq; scBCR or VDJ-B for scBCR-Seq. | "GEX", "ADT", "scTCR", "VDJ-T", "scBCR", "VDJ-B" | string | GEX | |

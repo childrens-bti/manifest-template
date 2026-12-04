@@ -33,7 +33,7 @@
 | file_hash_value | True | Full has value of the file | | string | 938c2cc0dcc05f2b68c4287040cfcf71 | |
 | sequencing_center | False | Name of the center generating sequencing data | | string | Harvard Med School | |
 | instrument_platform | True | Name of the platform used to obtain data | "Complete Genomics", "Illumina", "Ion Torrent", "LS454", "SOLiD", "ONT", "DNBSEQ", "Other" | string | Illumina | |
-| instrument_model | False | Specific model of sequencing instrument used. | string | Model name of the instrument used for sequencing | NovaSeq 6000 | |
+| instrument_model | False | Specific model of sequencing instrument used. | | string | NovaSeq 6000 | |
 | experimental_strategy | True | The sequencing strategy used to generate the data file. | "WGS", "WXS", "Targeted Sequencing" | string | WGS | |
 | target_capture_kit_name | False | Description that can uniquely identify a target capture kit. Required for WXS and Targeted Sequencing. | | string | | |
 | target_capture_kit_link | False | Full download link for the bed file corresponding to the target panel or capture kit used for sequence enrichment. | | string | | |
