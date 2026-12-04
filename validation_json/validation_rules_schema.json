@@ -758,15 +758,11 @@
             }
         },
         "cell_entity": {
+            "type": "string",
             "required": true,
+            "allowed": ["Whole Cell", "Nucleus"],
             "dependencies": {
-                "experimental_strategy": [
-                    "scRNA-Seq",
-                    "snRNA-Seq",
-                    "CITE-Seq",
-                    "scTCR-Seq",
-                    "scBCR-Seq"
-                ]
+                "experimental_strategy": "10x Flex GEX"
             }
         },
         "spatial_unit": {
@@ -844,7 +840,13 @@
                 {
                     "allowed": ["GEX"],
                     "dependencies": {
-                        "experimental_strategy": ["scRNA-Seq", "snRNA-Seq", "10x Flex GEX", "Spatial Transcriptomics"]
+                        "experimental_strategy": ["scRNA-Seq", "snRNA-Seq", "Spatial Transcriptomics"]
+                    }
+                },
+                {
+                    "allowed": ["GEX", "ADT"],
+                    "dependencies": {
+                        "experimental_strategy": "10x Flex GEX"
                     }
                 },
                 {
@@ -1157,13 +1159,13 @@
                 {
                     "allowed": ["gex"],
                     "dependencies": {
-                        "experimental_strategy": ["scRNA-Seq", "snRNA-Seq", "10x Flex GEX"]
+                        "experimental_strategy": ["scRNA-Seq", "snRNA-Seq"]
                     }
                 },
                 {
                     "allowed": ["gex", "ab"],
                     "dependencies": {
-                        "experimental_strategy": "CITE-Seq"
+                        "experimental_strategy": ["CITE-Seq", "10x Flex GEX"]
                     }
                 },
                 {
