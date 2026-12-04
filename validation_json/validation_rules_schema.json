@@ -758,21 +758,17 @@
             }
         },
         "cell_entity": {
+            "type": "string",
             "required": true,
+            "allowed": ["Whole Cell", "Nucleus"],
             "dependencies": {
-                "experimental_strategy": [
-                    "CITE-Seq",
-                    "scTCR-Seq",
-                    "scBCR-Seq"
-                ]
+                "experimental_strategy": "10x Flex GEX"
             }
         },
         "spatial_unit": {
             "required": true,
             "dependencies": {
                 "experimental_strategy": [
-                    "scRNA-Seq",
-                    "snRNA-Seq",
                     "Spatial Transcriptomics"
                 ]
             }
@@ -844,17 +840,23 @@
                 {
                     "allowed": ["GEX"],
                     "dependencies": {
-                        "experimental_strategy": ["scRNA-Seq", "snRNA-Seq", "10x Flex GEX", "Spatial Transcriptomics"]
+                        "experimental_strategy": ["scRNA-Seq", "snRNA-Seq", "Spatial Transcriptomics"]
                     }
                 },
                 {
-                    "allowed": ["scTCR", "GEX", "VDJ-T"],
+                    "allowed": ["GEX", "ADT"],
+                    "dependencies": {
+                        "experimental_strategy": "10x Flex GEX"
+                    }
+                },
+                {
+                    "allowed": ["scTCR", "VDJ-T"],
                     "dependencies": {
                         "experimental_strategy": "scTCR-Seq"
                     }
                 },
                 {
-                    "allowed": ["scBCR", "GEX", "VDJ-B"],
+                    "allowed": ["scBCR", "VDJ-B"],
                     "dependencies": {
                         "experimental_strategy": "scBCR-Seq"
                     }
@@ -941,6 +943,8 @@
             ],
             "dependencies": {
                 "experimental_strategy": [
+                    "scRNA-Seq",
+                    "snRNA-Seq",
                     "CITE-Seq",
                     "scTCR-Seq",
                     "scBCR-Seq",
@@ -961,8 +965,6 @@
             ],
             "dependencies": {
                 "experimental_strategy": [
-                    "scRNA-Seq",
-                    "snRNA-Seq",
                     "Spatial Transcriptomics"
                 ],
                 "file_format": ["FASTQ"]
@@ -980,6 +982,8 @@
             "required": true,
             "dependencies": {
                 "experimental_strategy": [
+                    "scRNA-Seq",
+                    "snRNA-Seq",
                     "CITE-Seq",
                     "scTCR-Seq",
                     "scBCR-Seq",
@@ -993,6 +997,8 @@
             "required": true,
             "dependencies": {
                 "experimental_strategy": [
+                    "scRNA-Seq",
+                    "snRNA-Seq",
                     "CITE-Seq",
                     "scTCR-Seq",
                     "scBCR-Seq",
@@ -1006,8 +1012,6 @@
             "required": true,
             "dependencies": {
                 "experimental_strategy": [
-                    "scRNA-Seq",
-                    "snRNA-Seq",
                     "Spatial Transcriptomics"
                 ],
                 "file_format": ["FASTQ"]
@@ -1018,8 +1022,6 @@
             "required": true,
             "dependencies": {
                 "experimental_strategy": [
-                    "scRNA-Seq",
-                    "snRNA-Seq",
                     "Spatial Transcriptomics"
                 ],
                 "file_format": ["FASTQ"]
@@ -1107,7 +1109,14 @@
             "type": "string",
             "required": true,
             "dependencies": {
-                "experimental_strategy": "10x Flex GEX"
+                "experimental_strategy": [
+                    "10x Flex GEX",
+                    "scRNA-Seq",
+                    "snRNA-Seq",
+                    "CITE-Seq",
+                    "scTCR-Seq",
+                    "scBCR-Seq"
+                ]
             }
         },
         "probe_set": {
@@ -1136,6 +1145,8 @@
             "required": true,
             "dependencies": {
                 "experimental_strategy": [
+                    "scRNA-Seq",
+                    "snRNA-Seq",
                     "CITE-Seq",
                     "scTCR-Seq",
                     "scBCR-Seq",
@@ -1148,7 +1159,27 @@
                 {
                     "allowed": ["gex"],
                     "dependencies": {
-                        "experimental_strategy": "10x Flex GEX"
+                        "experimental_strategy": ["scRNA-Seq", "snRNA-Seq"]
+                    }
+                },
+                {
+                    "allowed": ["gex"],
+                    "dependencies": {
+                        "experimental_strategy": ["CITE-Seq", "10x Flex GEX"],
+                        "library_type": "GEX"
+                    }
+                },
+                {
+                    "allowed": ["ab"],
+                    "dependencies": {
+                        "experimental_strategy": ["CITE-Seq", "10x Flex GEX"],
+                        "library_type": "ADT"
+                    }
+                },
+                {
+                    "allowed": ["vdj"],
+                    "dependencies": {
+                        "experimental_strategy": ["scTCR-Seq", "scBCR-Seq"]
                     }
                 },
                 {
@@ -1160,12 +1191,7 @@
                         "protein"
                     ],
                     "dependencies": {
-                        "experimental_strategy": [
-                            "CITE-Seq",
-                            "scTCR-Seq",
-                            "scBCR-Seq",
-                            "Spatial Transcriptomics"
-                        ]
+                        "experimental_strategy": "Spatial Transcriptomics"
                     }
                 }
             ]
@@ -1181,8 +1207,6 @@
             ],
             "dependencies": {
                 "experimental_strategy": [
-                    "scRNA-Seq",
-                    "snRNA-Seq",
                     "Spatial Transcriptomics"
                 ]
             }
@@ -1192,8 +1216,6 @@
             "required": true,
             "dependencies": {
                 "experimental_strategy": [
-                    "scRNA-Seq",
-                    "snRNA-Seq",
                     "Spatial Transcriptomics"
                 ]
             }
@@ -1210,8 +1232,6 @@
             ],
             "dependencies": {
                 "experimental_strategy": [
-                    "scRNA-Seq",
-                    "snRNA-Seq",
                     "Spatial Transcriptomics"
                 ]
             }
