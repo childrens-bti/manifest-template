@@ -42,11 +42,10 @@ Use this template for non-spatial 10x single-cell data other than Flex: 3′ or 
 | instrument_model | False | Specific model of sequencing instrument used. | | string | NovaSeq 6000 | |
 | experimental_strategy | True | The sequencing strategy used to generate the data file. GEX without ADT is scRNA-Seq (cells) or snRNA-Seq (nuclei); GEX and ADT from a CITE-seq run are both CITE-Seq; TCR and BCR libraries are scTCR-Seq and scBCR-Seq. | "scRNA-Seq", "snRNA-Seq", "CITE-Seq", "scTCR-Seq", "scBCR-Seq" | string | CITE-Seq | |
 | end_bias | True (FASTQ files) | The end of the cDNA molecule that is preferentially sequenced. | "3'-end", "5'-end", "Full-length" | string | 5'-end | |
-| library_type | True (FASTQ files) | Library modality: GEX for scRNA-Seq/snRNA-Seq; GEX or ADT for CITE-Seq; scTCR or VDJ-T for scTCR-Seq; scBCR or VDJ-B for scBCR-Seq. | "GEX", "ADT", "scTCR", "VDJ-T", "scBCR", "VDJ-B" | string | GEX | |
+| library_type | True (FASTQ files) | Library modality, which also gives the Cell Ranger library type: GEX for scRNA-Seq/snRNA-Seq; GEX or ADT (antibody capture) for CITE-Seq; VDJ-T for scTCR-Seq; VDJ-B for scBCR-Seq. | "GEX", "ADT", "VDJ-T", "VDJ-B" | string | GEX | |
 | library_selection | True (FASTQ files) | Library selection method. | "Affinity Enrichment", "Hybrid Selection", "miRNA Size Fractionation", "PCR", "Poly-T Enrichment", "Random","rRNA Depletion", "Other" | string | Poly-T Enrichment | |
 | library_strand | True (FASTQ files) | Library strandedness. | "Stranded", "Unstranded", "First Stranded", "Second Stranded", "Not Applicable" | string | Stranded | |
 | library_construction | True | The library construction method including version. | | string | 10X V3 | |
-| feature_type | True (FASTQ files) | Library type in the Cell Ranger config: gex for scRNA-Seq/snRNA-Seq; gex or ab (antibody capture, ADT) for CITE-Seq; vdj for scTCR-Seq/scBCR-Seq. | "gex", "vdj", "ab" | string | ab | |
 | chain_type | True (scTCR-Seq, scBCR-Seq) | Immune receptor chain the library captures. TCRa/TCRb for TCR, IGH/IGK/IGL for BCR. | "TCRa", "TCRb", "IGH", "IGK", "IGL" | string | IGL | |
 | library_pool_id | True | Identifier for the GEM well (10x channel) the library came from, unique within the project (do not reuse a value across batches). All libraries from one GEM well (GEX, ADT, TCR, BCR), and their top-ups, share the value; a sample loaded into two GEM wells has two values. | | string | GEM_WELL_01 | |
 | total_reads | False | Total number of reads that align to the reference. | | integer | 525600 | |

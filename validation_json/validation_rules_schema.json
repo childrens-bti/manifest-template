@@ -850,13 +850,13 @@
                     }
                 },
                 {
-                    "allowed": ["scTCR", "VDJ-T"],
+                    "allowed": ["VDJ-T"],
                     "dependencies": {
                         "experimental_strategy": "scTCR-Seq"
                     }
                 },
                 {
-                    "allowed": ["scBCR", "VDJ-B"],
+                    "allowed": ["VDJ-B"],
                     "dependencies": {
                         "experimental_strategy": "scBCR-Seq"
                     }
@@ -1144,56 +1144,15 @@
         "feature_type": {
             "required": true,
             "dependencies": {
-                "experimental_strategy": [
-                    "scRNA-Seq",
-                    "snRNA-Seq",
-                    "CITE-Seq",
-                    "scTCR-Seq",
-                    "scBCR-Seq",
-                    "10x Flex GEX",
-                    "Spatial Transcriptomics"
-                ],
+                "experimental_strategy": ["Spatial Transcriptomics"],
                 "file_format": ["FASTQ"]
             },
-            "anyof": [
-                {
-                    "allowed": ["gex"],
-                    "dependencies": {
-                        "experimental_strategy": ["scRNA-Seq", "snRNA-Seq"]
-                    }
-                },
-                {
-                    "allowed": ["gex"],
-                    "dependencies": {
-                        "experimental_strategy": ["CITE-Seq", "10x Flex GEX"],
-                        "library_type": "GEX"
-                    }
-                },
-                {
-                    "allowed": ["ab"],
-                    "dependencies": {
-                        "experimental_strategy": ["CITE-Seq", "10x Flex GEX"],
-                        "library_type": "ADT"
-                    }
-                },
-                {
-                    "allowed": ["vdj"],
-                    "dependencies": {
-                        "experimental_strategy": ["scTCR-Seq", "scBCR-Seq"]
-                    }
-                },
-                {
-                    "allowed": [
-                        "gex",
-                        "vdj",
-                        "ab",
-                        "molecule",
-                        "protein"
-                    ],
-                    "dependencies": {
-                        "experimental_strategy": "Spatial Transcriptomics"
-                    }
-                }
+            "allowed": [
+                "gex",
+                "vdj",
+                "ab",
+                "molecule",
+                "protein"
             ]
         },
         "image_type": {

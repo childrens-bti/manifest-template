@@ -49,7 +49,6 @@ This template is for 10x Genomics Flex / Fixed RNA Profiling gene expression sub
 | library_selection | True (FASTQ files) | Library selection method | "Affinity Enrichment", "Hybrid Selection", "miRNA Size Fractionation", "PCR", "Poly-T Enrichment", "Random", "rRNA Depletion", "Other" | string | Hybrid Selection | |
 | library_strand | True (FASTQ files) | Library strandedness | "Stranded", "Unstranded", "First Stranded", "Second Stranded", "Not Applicable" | string | Not Applicable | |
 | library_construction | True | Library construction method including version | | string | 10x Flex | |
-| feature_type | True (FASTQ files) | 10x feature type represented by the library: gex for gene expression, ab for antibody capture (ADT). | "gex", "ab" | string | gex | |
 | probe_set | True | Probe set CSV used for the pool: its file name in the CAVATICA project, with or without `.csv` (e.g. `Chromium_Mouse_Transcriptome_Probe_Set_v2.0.0_GRCm39-2024-A`, or `Chromium_Mouse_Transcriptome_Probe_Set_v2.0.0_GRCm39-2024-A_custom_v1` for the 10x set with custom probes added). Every row of a pool names the same probe set. Not a local path | | string | Chromium_Mouse_Transcriptome_Probe_Set_v2.0.0_GRCm39-2024-A | |
 | probe_spike_in | True | Were custom probes spiked into the standard 10x Flex probe set? | "True", "False" | boolean | False | |
 | probe_spike_in_description | False | Description of custom spike-in probes when `probe_spike_in` is True. Use NA when no custom probes were spiked in | | string | CD123/B7H3 CAR construct spike-in probes | |
