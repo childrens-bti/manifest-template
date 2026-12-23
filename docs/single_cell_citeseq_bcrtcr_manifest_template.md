@@ -1,6 +1,6 @@
 # Single Cell (Non-Spatial) scRNA-Seq / snRNA-Seq / CITE-Seq / BCR / TCR Manifest Readme
 
-Use this template for non-spatial 10x single-cell data other than Flex: 3′ or 5′ gene expression, CITE-seq, and V(D)J. List every library from one GEM well (10x channel) with the same `library_pool_id`: Cell Ranger processes them in one run, and Bioassay IDs are assigned per experimental strategy, aliquot and `library_pool_id`. So each experimental strategy in a GEM well gets one Bioassay ID, and a library topped up under another FASTQ prefix keeps its own: GEX and ADT from a CITE-seq run are both `CITE-Seq` and share one; a GEX library without ADT (for example 5′ GEX run with V(D)J) is `scRNA-Seq` or `snRNA-Seq`; TCR and BCR libraries are `scTCR-Seq` and `scBCR-Seq`. Spatial data uses the spatial template.
+Use this template for non-spatial 10x single-cell data other than Flex: 3′ or 5′ gene expression, CITE-seq, and V(D)J. List every library from one GEM well (10x channel) with the same `library_pool_id`: Cell Ranger processes them in one run, and Bioassay IDs are assigned per experimental strategy, aliquot and `library_pool_id`. So each experimental strategy in a GEM well gets one Bioassay ID, and a library topped up under another FASTQ prefix keeps that library's Bioassay ID and `library_pool_id`: GEX and ADT from a CITE-seq run are both `CITE-Seq` and share one; a GEX library without ADT (for example 5′ GEX run with V(D)J) is `scRNA-Seq` or `snRNA-Seq`; TCR and BCR libraries are `scTCR-Seq` and `scBCR-Seq`. Spatial data uses the spatial template.
 
 | Column Name | Required | Explanation | Allowed Values | Data Type | Example Entry | BTI Derived |
 | ---- | ---- | ---- | ---- | ---- | ---- |  ---- |
@@ -48,7 +48,7 @@ Use this template for non-spatial 10x single-cell data other than Flex: 3′ or 
 | library_construction | True | The library construction method including version. | | string | 10X V3 | |
 | feature_type | True (FASTQ files) | Library type in the Cell Ranger config: gex for scRNA-Seq/snRNA-Seq; gex or ab (antibody capture, ADT) for CITE-Seq; vdj for scTCR-Seq/scBCR-Seq. | "gex", "vdj", "ab" | string | ab | |
 | chain_type | True (scTCR-Seq, scBCR-Seq) | Immune receptor chain the library captures. TCRa/TCRb for TCR, IGH/IGK/IGL for BCR. | "TCRa", "TCRb", "IGH", "IGK", "IGL" | string | IGL | |
-| library_pool_id | True | Identifier for the GEM well (10x channel) the library came from. All libraries from one GEM well (GEX, ADT, TCR, BCR) share the value; a sample loaded into two GEM wells has two values. | | string | GEM_WELL_01 | |
+| library_pool_id | True | Identifier for the GEM well (10x channel) the library came from, unique within the project (do not reuse a value across batches). All libraries from one GEM well (GEX, ADT, TCR, BCR), and their top-ups, share the value; a sample loaded into two GEM wells has two values. | | string | GEM_WELL_01 | |
 | total_reads | False | Total number of reads that align to the reference. | | integer | 525600 | |
 | UMI_barcode_read | True (FASTQ files) | The type of read that contains the UMI barcode. | "index1", "index2", "read1", "read2", "Not Applicable" | string | index1 | |
 | UMI_barcode_offset | True (FASTQ files) | The offset in sequence of the UMI barcode. | | integer | 16 | |

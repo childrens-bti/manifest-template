@@ -28,9 +28,9 @@ This template is for 10x Genomics Flex / Fixed RNA Profiling gene expression sub
 | timepoint | False | Timepoint associated with the treatment, collection, or experiment | | string | 24h | |
 | parental_model_id | False | Identifier for the parental model. Required for model-derived samples | | string | CNMC-XD760 | |
 | model_id | False | Identifier for the submitted model, including genetically modified cell lines or other model derivatives | | string | CNMC-XD760-mCherry-Luciferase | |
-| cellranger_sample_id | True | Cell Ranger `sample_id` (in the config's `[samples]` section) for this biological sample in the Flex pool | | string | FLEX_SAMPLE_001 | |
+| cellranger_sample_id | True | Your label for this biological sample in the Flex pool, unique within the pool. It separates the pool's samples into Bioassay IDs (one per sample), including samples that share an aliquot; Cell Ranger itself is given the Bioassay ID as the sample ID | | string | FLEX_SAMPLE_001 | |
 | probe_barcode_id | True | One 10x probe barcode assigned to this biological sample in the Cell Ranger config's `[samples]` section. If Cell Ranger lists multiple probe barcodes for one sample, represent each sample/probe barcode assignment as separate manifest rows rather than storing a delimited list. Antibody (ADT) rows use the antibody probe barcode (e.g. AB001) | | string | BC001 | |
-| library_pool_id | True | Identifier for the pooled 10x Flex library or FASTQ pool shared by one or more Cell Ranger samples | | string | FLEX_POOL_01 | |
+| library_pool_id | True | Identifier for the pooled 10x Flex library shared by one or more Cell Ranger samples, unique within the project (do not reuse a value across batches). Its GEX, antibody and top-up FASTQs share the value | | string | FLEX_POOL_01 | |
 | local_dir_path | False | SMB directory path on the L Drive for the source data. Required when file_source_platform is local_drive or bti_aws_and_local_drive | | string | smb://cnmc.org/cri/Lab/CancerImmunology-BTI | |
 | aws_s3_path | False | S3 URI for the submitted data location. Required when file_source_platform is bti_aws or bti_aws_and_local_drive | | string | s3://bucket/prefix | |
 | file_source_platform | True | Source platform where files are stored and from which they are harmonized | "bti_aws", "local_drive", "bti_aws_and_local_drive", "cgc", "kids_first", "sra", "synapse" | string | bti_aws | |
@@ -50,7 +50,7 @@ This template is for 10x Genomics Flex / Fixed RNA Profiling gene expression sub
 | library_strand | True (FASTQ files) | Library strandedness | "Stranded", "Unstranded", "First Stranded", "Second Stranded", "Not Applicable" | string | Not Applicable | |
 | library_construction | True | Library construction method including version | | string | 10x Flex | |
 | feature_type | True (FASTQ files) | 10x feature type represented by the library: gex for gene expression, ab for antibody capture (ADT). | "gex", "ab" | string | gex | |
-| probe_set | True | 10x Flex transcriptome probe set name and version used for alignment/counting. Use a stable probe set name/version rather than a local machine-specific path | | string | Chromium_Mouse_Transcriptome_Probe_Set_v2.0.0_GRCm39-2024-A | |
+| probe_set | True | Probe set CSV used for the pool: its file name in the CAVATICA project, with or without `.csv` (e.g. `Chromium_Mouse_Transcriptome_Probe_Set_v2.0.0_GRCm39-2024-A`, or `Chromium_Mouse_Transcriptome_Probe_Set_v2.0.0_GRCm39-2024-A_custom_v1` for the 10x set with custom probes added). Every row of a pool names the same probe set. Not a local path | | string | Chromium_Mouse_Transcriptome_Probe_Set_v2.0.0_GRCm39-2024-A | |
 | probe_spike_in | True | Were custom probes spiked into the standard 10x Flex probe set? | "True", "False" | boolean | False | |
 | probe_spike_in_description | False | Description of custom spike-in probes when `probe_spike_in` is True. Use NA when no custom probes were spiked in | | string | CD123/B7H3 CAR construct spike-in probes | |
 | total_reads | False | Total number of reads that align to the reference | | integer | 525600 | |
