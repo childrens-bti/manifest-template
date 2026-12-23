@@ -1,6 +1,6 @@
 # Single Cell 10x Flex Manifest Readme
 
-This template is for 10x Genomics Flex / Fixed RNA Profiling gene expression submissions. For multiplexed pools, represent the manifest in long format: one row per Cell Ranger sample, probe barcode, and physical data file. A pooled FASTQ may therefore appear on multiple rows, once for each `cellranger_sample_id` / `probe_barcode_id` assignment. Cell Ranger names this config field `probe_barcode_ids`, but this manifest intentionally stores one `probe_barcode_id` per row; if a sample uses multiple probe barcodes, expand those assignments across rows rather than storing a delimited list.
+This template is for 10x Genomics Flex / Fixed RNA Profiling gene expression submissions. For multiplexed pools, represent the manifest in long format: one row per Cell Ranger sample, probe barcode, and physical data file. A pooled FASTQ may therefore appear on multiple rows, once for each `cellranger_sample_id` / `probe_barcode_id` assignment. Cell Ranger names this config field `probe_barcode_ids`, but this manifest intentionally stores one `probe_barcode_id` per row; if a sample uses multiple probe barcodes, expand those assignments across rows rather than storing a delimited list. Bioassay IDs are assigned per `cellranger_sample_id` within an aliquot and `library_pool_id`, so a sample's rows (its probe barcodes, and its GEX and ADT libraries) share one Bioassay ID.
 
 | Column Name | Required | Explanation | Allowed Values | Data Type | Example Entry | BTI Derived |
 | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
@@ -28,8 +28,8 @@ This template is for 10x Genomics Flex / Fixed RNA Profiling gene expression sub
 | timepoint | False | Timepoint associated with the treatment, collection, or experiment | | string | 24h | |
 | parental_model_id | False | Identifier for the parental model. Required for model-derived samples | | string | CNMC-XD760 | |
 | model_id | False | Identifier for the submitted model, including genetically modified cell lines or other model derivatives | | string | CNMC-XD760-mCherry-Luciferase | |
-| cellranger_sample_id | True | Cell Ranger multi `sample_id` for this biological sample in the Flex pool | | string | FLEX_SAMPLE_001 | |
-| probe_barcode_id | True | One 10x probe barcode assigned to this biological sample in the Cell Ranger multi samples section. If Cell Ranger lists multiple probe barcodes for one sample, represent each sample/probe barcode assignment as separate manifest rows rather than storing a delimited list. Antibody (ADT) rows use the antibody probe barcode (e.g. AB001) | | string | BC001 | |
+| cellranger_sample_id | True | Cell Ranger `sample_id` (in the config's `[samples]` section) for this biological sample in the Flex pool | | string | FLEX_SAMPLE_001 | |
+| probe_barcode_id | True | One 10x probe barcode assigned to this biological sample in the Cell Ranger config's `[samples]` section. If Cell Ranger lists multiple probe barcodes for one sample, represent each sample/probe barcode assignment as separate manifest rows rather than storing a delimited list. Antibody (ADT) rows use the antibody probe barcode (e.g. AB001) | | string | BC001 | |
 | library_pool_id | True | Identifier for the pooled 10x Flex library or FASTQ pool shared by one or more Cell Ranger samples | | string | FLEX_POOL_01 | |
 | local_dir_path | False | SMB directory path on the L Drive for the source data. Required when file_source_platform is local_drive or bti_aws_and_local_drive | | string | smb://cnmc.org/cri/Lab/CancerImmunology-BTI | |
 | aws_s3_path | False | S3 URI for the submitted data location. Required when file_source_platform is bti_aws or bti_aws_and_local_drive | | string | s3://bucket/prefix | |
