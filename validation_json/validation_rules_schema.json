@@ -803,27 +803,6 @@
             "Spatial Transcriptomics"
           ]
         },
-        "chain_type": {
-            "type": "string",
-            "required": true,
-            "dependencies": {
-                "experimental_strategy": ["scBCR-Seq", "scTCR-Seq"]
-            },
-            "anyof": [
-                {
-                    "allowed": ["IGH", "IGK", "IGL"],
-                    "dependencies": {
-                        "experimental_strategy": "scBCR-Seq"
-                    }
-                },
-                {
-                    "allowed": ["TCRa", "TCRb"],
-                    "dependencies": {
-                        "experimental_strategy": "scTCR-Seq"
-                    }
-                }
-            ]
-        },
         "library_type": {
             "type": "string",
             "required": true,

@@ -46,7 +46,6 @@ Use this template for non-spatial 10x single-cell data other than Flex: 3′ or 
 | library_selection | True (FASTQ files) | Library selection method. | "Affinity Enrichment", "Hybrid Selection", "miRNA Size Fractionation", "PCR", "Poly-T Enrichment", "Random","rRNA Depletion", "Other" | string | Poly-T Enrichment | |
 | library_strand | True (FASTQ files) | Library strandedness. | "Stranded", "Unstranded", "First Stranded", "Second Stranded", "Not Applicable" | string | Stranded | |
 | library_construction | True | The library construction method including version. | | string | 10X V3 | |
-| chain_type | True (scTCR-Seq, scBCR-Seq) | Immune receptor chain the library captures. TCRa/TCRb for TCR, IGH/IGK/IGL for BCR. | "TCRa", "TCRb", "IGH", "IGK", "IGL" | string | IGL | |
 | library_pool_id | True | Identifier for the GEM well (10x channel) the library came from, unique within the project (do not reuse a value across batches). All libraries from one GEM well (GEX, ADT, TCR, BCR), and their top-ups, share the value; a sample loaded into two GEM wells has two values. | | string | GEM_WELL_01 | |
 | total_reads | False | Total number of reads that align to the reference. | | integer | 525600 | |
 | UMI_barcode_read | True (FASTQ files) | The type of read that contains the UMI barcode. | "index1", "index2", "read1", "read2", "Not Applicable" | string | index1 | |
