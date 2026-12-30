@@ -52,7 +52,7 @@ Use this template for TIRTL-Seq submissions. One completed manifest represents o
 | reference_genome | False | Reference genome version; required when file_format is BAM or CRAM | | string | GRCh38 | |
 | FFPE | True | Whether the sample is preserved in FFPE | "True", "False" | boolean | False | |
 | PI_name | True | Principal Investigator of the project | | string | Fonseca | True |
-| project_id | True | Permanent project ID from the Core's Baserow: PI code and number, or `HIDDEN` for samples that should not be used | | string | BR-001 | True |
+| project | True | Short name of the project | | string | RBT | True |
 | organism | True | Binomial name of the organism | "Homo sapiens", "Mus musculus" | string | Homo sapiens | |
 | host_organism | False | Host organism for xenograft samples; required for Patient Derived Xenograft or Xenograft composition | "Mus musculus" | string | Mus musculus | True |
 | reported_gender | False | Reported gender; required when organism is Homo sapiens | "Female", "Male", "Not Reported" | string | Not Reported | |

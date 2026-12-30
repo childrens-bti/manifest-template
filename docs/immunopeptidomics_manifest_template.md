@@ -48,7 +48,7 @@ HLA-bound peptides are isolated by MHC immunoprecipitation (see `ip_antibody`) a
 | fraction_number | False | Number of fractions generated for sample. Required when fractionation_approach is HpH; leave blank if not fractionated |  | integer |  |  |
 | FFPE | True | Is the sample preserved in FFPE | "True", "False" | boolean | False | |
 | PI_name | True | Principal Investigator of the project |  | string | Fonseca | True |
-| project_id | True | Permanent project ID from the Core's Baserow: PI code and number, or `HIDDEN` for samples that should not be used |  | string | BR-001 | True |
+| project | True | Short name of the project |  | string | RBT | True |
 | organism | True | Binomial name of organism with full genus name | "Homo sapiens", "Mus musculus" | string | Homo sapiens |  |
 | host_organism | False | Host organism binomial name when the sequenced sample is a xenograft. Required when composition is "Patient Derived Xenograft" or "Xenograft" | "Mus musculus" | string | Mus musculus |  |
 | reported_gender | False | Reported gender of the participant. Required when organism is "Homo sapiens" | "Female", "Male", "Not Reported" | string | Female |  |

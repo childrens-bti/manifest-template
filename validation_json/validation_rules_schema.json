@@ -72,10 +72,9 @@
             "type": "string",
             "required": true
         },
-        "project_id": {
+        "project": {
             "type": "string",
-            "required": true,
-            "regex": "^([A-Z]+-[0-9]{3,}|HIDDEN)$"
+            "required": true
         },
         "file_format": {
             "type": "string",

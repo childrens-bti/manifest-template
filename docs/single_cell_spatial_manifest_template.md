@@ -72,4 +72,4 @@
 | anatomical_region | False | Anatomical region the section represents. | | string | brain | |
 | orientation | False | Orientation of the tissue section relative to anatomical axes of the organism. | | string | anterior-posterior | |
 | PI_name | True | Principal Investigator of the project | | string | Fonseca | True |
-| project_id | True | Permanent project ID from the Core's Baserow: PI code and number, or `HIDDEN` for samples that should not be used | | string | BR-001 | True |
+| project | True | Short name of the project | | string | RBT | True |
