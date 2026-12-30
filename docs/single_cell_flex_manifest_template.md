@@ -72,4 +72,4 @@ This template is for 10x Genomics Flex / Fixed RNA Profiling gene expression sub
 | reference_genome | False | Reference genome version. Required when file_format is "BAM" or "CRAM" | | string | GRCh38 | |
 | FFPE | True | Is the sample preserved in FFPE? | "True", "False" | boolean | False | |
 | PI_name | True | Principal Investigator of the project | | string | Fonseca | True |
-| project | True | Short name of the project | | string | RBT | True |
+| project_id | True | Permanent project ID from the Core's Baserow: PI code and number, or `HIDDEN` for samples that should not be used | | string | BR-001 | True |
